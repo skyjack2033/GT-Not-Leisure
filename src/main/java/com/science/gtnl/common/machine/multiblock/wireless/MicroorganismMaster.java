@@ -19,11 +19,9 @@ import com.gtnewhorizon.structurelib.structure.StructureUtility;
 import com.gtnllib.utils.GameUtils;
 import com.science.gtnl.api.casing.GTNLCasings;
 import com.science.gtnl.common.machine.multiMachineBase.WirelessEnergyMultiMachineBase;
-import com.science.gtnl.common.machine.multiblock.LargeIncubator;
 import com.science.gtnl.common.machine.tooltip.GTNLMultiblockTooltipBuilder;
 import com.science.gtnl.common.material.GTNLRecipeMaps;
 import com.science.gtnl.utils.StructureUtils;
-import com.science.gtnl.utils.recipes.GTNLParallelHelper;
 
 import gregtech.api.GregTechAPI;
 import gregtech.api.casing.Casings;
@@ -179,13 +177,6 @@ public class MicroorganismMaster extends WirelessEnergyMultiMachineBase<Microorg
                 }
 
                 return super.validateRecipe(recipe);
-            }
-
-            @NotNull
-            @Override
-            public GTNLParallelHelper createParallelHelper(@NotNull GTRecipe recipe) {
-                return super.createParallelHelper(
-                    LargeIncubator.recipeWithMultiplier(recipe, inputFluids, getPrimaryOutputHatch(), maxParallel));
             }
         };
     }

@@ -3,10 +3,7 @@ package com.science.gtnl.common.material;
 import java.util.Collections;
 import java.util.Comparator;
 
-import org.jetbrains.annotations.NotNull;
-
 import com.gtnewhorizons.modularui.api.drawable.UITexture;
-import com.gtnewhorizons.modularui.api.math.Alignment;
 import com.gtnewhorizons.modularui.common.widget.ProgressBar;
 import com.science.gtnl.ScienceNotLeisure;
 import com.science.gtnl.common.gui.recipe.BloodSoulFrontend;
@@ -27,7 +24,6 @@ import com.science.gtnl.common.gui.recipe.TreeDiagramRecipeFrontend;
 import com.science.gtnl.common.gui.recipe.format.NaquadahReactorFormat;
 import com.science.gtnl.common.gui.recipe.format.RealArtificialStarFormat;
 import com.science.gtnl.common.gui.recipe.format.SteamWeatherFormat;
-import com.science.gtnl.utils.ColorUtils;
 import com.science.gtnl.utils.enums.GTNLItemList;
 import com.science.gtnl.utils.recipes.data.CircuitNanitesRecipeData;
 import com.science.gtnl.utils.recipes.data.NanitesIntegratedProcessingRecipesData;
@@ -47,7 +43,6 @@ import gregtech.api.recipe.RecipeMap;
 import gregtech.api.recipe.RecipeMapBackend;
 import gregtech.api.recipe.RecipeMapBuilder;
 import gregtech.api.util.GTRecipe;
-import gregtech.nei.GTNEIDefaultHandler;
 import gregtech.nei.formatter.HeatingCoilSpecialValueFormatter;
 import it.unimi.dsi.fastutil.ints.IntLongPair;
 
@@ -642,36 +637,7 @@ public class GTNLRecipeMaps {
     public static final RecipeMap<RecipeMapBackend> MicroorganismMasterRecipes = RecipeMapBuilder
         .of("gtnl.recipe.microorganism_master")
         .maxIO(9, 1, 1, 1)
-        .frontend(
-            (uiPropertiesBuilder,
-                neiPropertiesBuilder) -> new GTNLRecipeFrontend(uiPropertiesBuilder, neiPropertiesBuilder) {
-
-                    @Override
-                    public void drawNEIOverlayForInput(GTNEIDefaultHandler.@NotNull FixedPositionedStack stack) {
-                        super.drawNEIOverlayForInput(stack);
-                        drawFluidOverlay(stack);
-                    }
-
-                    @Override
-                    public void drawNEIOverlayForOutput(GTNEIDefaultHandler.@NotNull FixedPositionedStack stack) {
-                        super.drawNEIOverlayForOutput(stack);
-                        drawFluidOverlay(stack);
-                    }
-
-                    public void drawFluidOverlay(GTNEIDefaultHandler.FixedPositionedStack stack) {
-                        if (stack.isFluid()) {
-                            drawNEIOverlayText(
-                                "+",
-                                stack,
-                                colorOverride.getTextColorOrDefault(
-                                    "nei_overlay_yellow",
-                                    ColorUtils.rgb(ColorUtils.recipeOverlayYellow)),
-                                0.5f,
-                                true,
-                                Alignment.TopRight);
-                        }
-                    }
-                })
+        .frontend(GTNLRecipeFrontend::new)
         .progressBar(GTUITextures.PROGRESSBAR_ARROW_MULTIPLE)
         .neiHandlerInfo(builder -> builder.setDisplayStack(GTNLItemList.MicroorganismMaster.get(1)))
         .build();
